@@ -1,0 +1,81 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/your-username/data-platform-api
+  tag: ""          # defaults to the chart appVersion
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  # For EKS IRSA, e.g. eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/data-platform-api
+  annotations: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+ingress:
+  enabled: false
+  className: alb
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+  host: api.internal.example.com
+  tls: []
+
+env:
+  ENVIRONMENT: production
+  LOG_LEVEL: INFO
+  RATE_LIMIT_ENABLED: "true"
+  DEFAULT_RATE_LIMIT: "120/minute"
+  CACHE_TTL_SECONDS: "300"
+
+# Secret with DATABASE_URL, REDIS_URL and JWT_SECRET.
+# Create it with External Secrets / Sealed Secrets in real clusters and set existingSecret.
+existingSecret: ""
+secrets:
+  DATABASE_URL: ""
+  REDIS_URL: ""
+  JWT_SECRET: ""
+
+migrations:
+  enabled: true   # runs `alembic upgrade head` as a pre-install/pre-upgrade hook
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 192Mi
+  limits:
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+
+serviceMonitor:
+  enabled: false   # requires the Prometheus Operator CRDs
+  interval: 15s
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

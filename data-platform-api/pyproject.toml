@@ -1,0 +1,26 @@
+[project]
+name = "data-platform-api"
+version = "1.0.0"
+description = "FastAPI service that serves curated warehouse data with JWT auth, RBAC, caching and observability"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "UP017"]  # FastAPI Depends() defaults are idiomatic
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+known-third-party = ["alembic"]
