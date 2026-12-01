@@ -2,7 +2,7 @@
 
 A production-style backend that serves curated warehouse data (customers, orders, daily sales metrics) to internal applications through versioned REST endpoints. It covers the things a real data service needs beyond CRUD: OAuth2 password flow with JWT, role-based access with PII masking, Redis caching that fails open, rate limiting, structured logs with request IDs, Prometheus metrics with a Grafana dashboard, database migrations, a Helm chart for Kubernetes and Terraform for AWS (EKS, RDS, ElastiCache, ECR).
 
-![CI](https://github.com/<your-username>/data-platform-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/vishnureddy1922/Data-Platform-API-Service/actions/workflows/ci.yml/badge.svg)
 
 ## Architecture
 
@@ -87,8 +87,8 @@ sequenceDiagram
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/data-platform-api.git
-cd data-platform-api
+git clone https://github.com/vishnureddy1922/Data-Platform-API-Service.git
+cd Data-Platform-API-Service
 make up
 ```
 
