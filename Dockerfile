@@ -20,7 +20,8 @@ WORKDIR /app
 
 COPY --from=build /wheels /wheels
 RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels \
- && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
+ && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel \
+ && find / -xdev \( -name "setuptools-70*" -o -name "setuptools-6*" \) -prune -exec rm -rf {} + 2>/dev/null || true
 
 COPY --chown=app:app alembic.ini ./
 COPY --chown=app:app alembic ./alembic
