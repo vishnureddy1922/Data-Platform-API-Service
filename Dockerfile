@@ -19,8 +19,8 @@ RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app 
 WORKDIR /app
 
 COPY --from=build /wheels /wheels
-RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
- && pip install --no-cache-dir /wheels/* && rm -rf /wheels
+RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels \
+ && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
 
 COPY --chown=app:app alembic.ini ./
 COPY --chown=app:app alembic ./alembic
