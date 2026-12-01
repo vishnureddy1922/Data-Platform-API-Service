@@ -1,12 +1,12 @@
 # ---- build stage: compile wheels -------------------------------------------
-FROM python:3.11-slim-bookworm AS build
+FROM python:3.12-slim-bookworm AS build
 WORKDIR /build
 COPY requirements.txt .
 RUN pip wheel --no-cache-dir --wheel-dir /wheels -r requirements.txt
 
 # ---- runtime stage: small, non-root ----------------------------------------
 # One worker per container keeps Prometheus metrics accurate; scale with replicas instead.
-FROM python:3.11-slim-bookworm
+FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8000 \
@@ -20,8 +20,7 @@ WORKDIR /app
 
 COPY --from=build /wheels /wheels
 RUN pip install --no-cache-dir /wheels/* && rm -rf /wheels \
- && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel \
- && find / -xdev \( -name "setuptools-70*" -o -name "setuptools-6*" \) -prune -exec rm -rf {} + 2>/dev/null || true
+ && pip install --no-cache-dir --upgrade pip "setuptools>=78.1.1" wheel
 
 COPY --chown=app:app alembic.ini ./
 COPY --chown=app:app alembic ./alembic
